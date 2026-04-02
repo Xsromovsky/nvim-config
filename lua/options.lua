@@ -1,6 +1,16 @@
 require "nvchad.options"
 
 -- add yours here!
+local opt = vim.opt
+-- opt.cursorline = true
+opt.scrolloff=7
 
--- local o = vim.o
--- o.cursorlineopt ='both' -- to enable cursorline!
+-- folding
+opt.foldmethod = "expr"
+vim.o.foldexpr = "nvim_treesitter#foldexpr()"
+opt.foldenable = true
+-- opt.foldlevel = 99
+opt.foldlevelstart = 99
+
+local o = vim.o
+o.cursorlineopt ='both' -- to enable cursorline!
