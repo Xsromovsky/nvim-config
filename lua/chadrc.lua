@@ -6,7 +6,7 @@
 local M = {}
 
 M.base46 = {
-	theme = "onedark",
+	theme = "tokyonight",
 
 	-- hl_override = {
 	-- 	Comment = { italic = true },
@@ -20,5 +20,19 @@ M.base46 = {
 --          lazyload = false
 --      }
 -- }
+--
+M.term = {
+  base46_colors = true,
+  winopts = { number = false, relativenumber = false },
+  sizes = { sp = 0.3, vsp = 0.4, ["bo sp"] = 0.3, ["bo vsp"] = 0.2 },
+  float = {
+    relative = "editor",
+    row = 0.1,
+    col = 0.1,
+    width = 0.8,
+    height = 0.8,
+    border = "single",
+  },
+}
 
 return M
