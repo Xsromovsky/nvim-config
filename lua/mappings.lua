@@ -18,6 +18,14 @@ map("n", "<A-S-Right>", "<C-w>>", opts)   -- Alt+Shift+Right : +1
 map("n", "<A-S-Left>",  "<C-w><", opts)   -- Alt+Shift+Left  : -1
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
+-- vim-illuminate: Alt+n/p unreliable in tmux; use ]r/[r instead
+map("n", "]r", function()
+  require("illuminate").goto_next_reference(false)
+end, vim.tbl_extend("force", opts, { desc = "Next illuminated reference" }))
+map("n", "[r", function()
+  require("illuminate").goto_prev_reference(false)
+end, vim.tbl_extend("force", opts, { desc = "Prev illuminated reference" }))
+
 
 -- Git keymaps
 map('n', '<leader>gd', function() require('gitsigns').diffthis() end, { noremap = true, silent = true, desc = "GitSigns diffthis" })
@@ -72,3 +80,15 @@ map("n", "]f", function() vim.fn.search([[\v^\s*(async\s+)?def\s+]], "W") end, {
 map("n", "[f", function() vim.fn.search([[\v^\s*(async\s+)?def\s+]], "bW") end, { desc = "Prev python function" })
 map("n", "]c", function() vim.fn.search([[\v^\s*class\s+]], "W") end, { desc = "Next python class" })
 map("n", "[c", function() vim.fn.search([[\v^\s*class\s+]], "bW") end, { desc = "Prev python class" })
+
+-- tmux-navigator mappings
+map("n", "<C-h>", "<cmd>TmuxNavigateLeft<cr>", { desc = "window left" })
+map("n", "<C-j>", "<cmd>TmuxNavigateDown<cr>", { desc = "window down" })
+map("n", "<C-k>", "<cmd>TmuxNavigateUp<cr>", { desc = "window up" })
+map("n", "<C-l>", "<cmd>TmuxNavigateRight<cr>", { desc = "window right" })
+
+-- terminal mode navigation
+map("t", "<C-h>", "<C-\\><C-N><cmd>TmuxNavigateLeft<cr>", { desc = "window left" })
+map("t", "<C-j>", "<C-\\><C-N><cmd>TmuxNavigateDown<cr>", { desc = "window down" })
+map("t", "<C-k>", "<C-\\><C-N><cmd>TmuxNavigateUp<cr>", { desc = "window up" })
+map("t", "<C-l>", "<C-\\><C-N><cmd>TmuxNavigateRight<cr>", { desc = "window right" })
