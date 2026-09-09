@@ -4,14 +4,15 @@
 
 ---@type ChadrcConfig
 local M = {}
-local path_comp = require('configs.status-line').rel_path
-M.base46 = {
-	theme = "chadracula",
 
-	-- hl_override = {
-	-- 	Comment = { italic = true },
-	-- 	["@comment"] = { italic = true },
-	-- },
+M.base46 = {
+  theme = "bearded-arc",
+  -- integrations = { "navic", "aerial" },
+
+  -- hl_override = {
+  -- 	Comment = { italic = true },
+  -- 	["@comment"] = { italic = true },
+  -- },
 }
 
 M.term = {
@@ -29,12 +30,38 @@ M.term = {
 }
 
 M.ui = {
-  stausline = {
-    overriden_modules = function(modules)
-      modules.file = function()
-        return vim.fn.expand("%:p")
-      end
-    end,
+  statusline = {
+    order = {
+      "mode",
+      "file",
+      "navic",
+      "git",
+      "%=",
+      "lsp_msg",
+      "%=",
+      "diagnostics",
+      "lsp",
+      "cwd",
+      "cursor",
+    },
+    modules = {
+      file = function()
+        local config = require("nvconfig").ui.statusline
+        local sep_style = config.separator_style
+        local utils = require("nvchad.stl.utils")
+        local sep_icons = utils.separators
+        local separators = (type(sep_style) == "table" and sep_style) or sep_icons[sep_style]
+        local sep_r = separators["right"]
+        local path = vim.fn.expand("%:t")
+        if path == "" then
+          path = "[No Name]"
+        end
+        return "%#St_file# " .. path .. " %#St_file_sep#" .. sep_r
+      end,
+      navic = function()
+        return require("configs.navic").statusline()
+      end,
+    },
   },
 }
 

@@ -36,7 +36,8 @@ return {
   	opts = {
   		ensure_installed = {
   			"vim", "lua", "vimdoc",
-        "html", "css", "python", "rust"
+        "html", "css", "python", "rust",
+        "markdown", "markdown_inline",
   		},
   	},
   },

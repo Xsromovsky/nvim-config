@@ -7,7 +7,8 @@ opt.scrolloff=7
 
 -- folding
 opt.foldmethod = "expr"
-vim.o.foldexpr = "nvim_treesitter#foldexpr()"
+-- vim.o.foldexpr = "nvim_treesitter#foldexpr()"
+vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldenable = true
 -- opt.foldlevel = 99
 opt.foldlevelstart = 99

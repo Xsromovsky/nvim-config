@@ -26,6 +26,28 @@ map("n", "[r", function()
   require("illuminate").goto_prev_reference(false)
 end, vim.tbl_extend("force", opts, { desc = "Prev illuminated reference" }))
 
+-- trouble.nvim
+-- map("n", "<leader>dd", "<cmd>Trouble diagnostics toggle<cr>",
+--   vim.tbl_extend("force", opts, { desc = "Trouble workspace diagnostics" }))
+map("n", "<leader>dd", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+  vim.tbl_extend("force", opts, { desc = "Trouble buffer diagnostics" }))
+map("n", "<leader>dq", "<cmd>Trouble close<cr>",
+  vim.tbl_extend("force", opts, { desc = "Close Trouble" }))
+map("n", "<leader>dn", "<cmd>Trouble next<cr>",
+  vim.tbl_extend("force", opts, { desc = "Trouble next item" }))
+map("n", "<leader>dp", "<cmd>Trouble prev<cr>",
+  vim.tbl_extend("force", opts, { desc = "Trouble prev item" }))
+
+-- yanky.nvim
+map("n", "<leader>yy", function()
+  require("configs.yanky").telescope_history()
+end, vim.tbl_extend("force", opts, { desc = "Yank history (Telescope)" }))
+map("n", "[y", function()
+  require("configs.yanky").ring_prev()
+end, vim.tbl_extend("force", opts, { desc = "Previous yank entry" }))
+map("n", "]y", function()
+  require("configs.yanky").ring_next()
+end, vim.tbl_extend("force", opts, { desc = "Next yank entry" }))
 
 -- Git keymaps
 map('n', '<leader>gd', function() require('gitsigns').diffthis() end, { noremap = true, silent = true, desc = "GitSigns diffthis" })
@@ -52,7 +74,15 @@ map('n', '<leader>fp', function()
   vim.notify(string.format("Relative: %s\nFull: %s", rel, f), vim.log.levels.INFO, {title="File Path"})
 end, { noremap=true, silent=true, desc="Show file path (cwd-relative and full)" })
 
-map("n", "<leader>pf", finder.py_outline, { noremap = true, silent = true, desc = "Python outline" })
+-- aerial.nvim (replaces daily use of python_funcs on <leader>pf)
+map("n", "<leader>pf", "<cmd>AerialToggle!<cr>",
+  vim.tbl_extend("force", opts, { desc = "Symbol outline (aerial)" }))
+map("n", "<leader>po", finder.py_outline,
+  vim.tbl_extend("force", opts, { desc = "Python outline (Telescope backup)" }))
+map("n", "<leader>pj", "<cmd>AerialNext<cr>",
+  vim.tbl_extend("force", opts, { desc = "Next symbol (aerial)" }))
+map("n", "<leader>pk", "<cmd>AerialPrev<cr>",
+  vim.tbl_extend("force", opts, { desc = "Prev symbol (aerial)" }))
 
 -- copilot keymaps
 map('i', '<M-C-Down>', 'copilot#Accept("\\<CR>")', {
